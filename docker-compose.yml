@@ -1,0 +1,64 @@
+services:
+  # Service Apache + PHP
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bibliotech-web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/php/php.ini:/usr/local/etc/php/php.ini
+      - ./docker/apache/vhost.conf:/etc/apache2/sites-available/000-default.conf
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=bibliotech
+      - DB_USER=bibliotech_user
+      - DB_PASS=bibliotech_password
+    networks:
+      - bibliotech-network
+
+  # Service MySQL
+  db:
+    image: mysql:8.0
+    container_name: bibliotech-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: bibliotech
+      MYSQL_USER: bibliotech_user
+      MYSQL_PASSWORD: bibliotech_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3316:3316"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/bibliotech.sql:/docker-entrypoint-initdb.d/01-init.sql
+    networks:
+      - bibliotech-network
+
+  # Service phpMyAdmin (optionnel)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: bibliotech-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: bibliotech_user
+      PMA_PASSWORD: bibliotech_password
+    depends_on:
+      - db
+    networks:
+      - bibliotech-network
+
+volumes:
+  mysql_data:
+
+networks:
+  bibliotech-network:
+    driver: bridge

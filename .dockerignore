@@ -1,0 +1,57 @@
+# Fichiers et dossiers à ignorer lors du build Docker
+
+# Documentation
+README.md
+*.md
+docs/
+
+# Fichiers de développement
+.git/
+.gitignore
+.env
+.env.*
+*.log
+
+# Fichiers Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+docker-start.sh
+docker-start.bat
+
+# Fichiers de configuration locaux
+includes/config.php
+docker/
+
+# Dossiers de développement
+node_modules/
+vendor/
+tests/
+.idea/
+.vscode/
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.cache
+.DS_Store
+Thumbs.db
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+*.old
+
+# Fichiers de logs
+logs/
+*.log
+
+# Fichiers d'upload (seront créés dans le conteneur)
+uploads/
+
+# Fichiers de base de données
+*.sql
+database/
+
+# Fichiers de configuration sensibles
+.htaccess

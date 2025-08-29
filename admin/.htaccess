@@ -1,0 +1,11 @@
+# Redirection des assets depuis le dossier admin
+RewriteEngine On
+
+# Rediriger les assets CSS vers le dossier parent
+RewriteRule ^assets/css/(.*)$ ../assets/css/$1 [L]
+
+# Rediriger les assets JS vers le dossier parent
+RewriteRule ^assets/js/(.*)$ ../assets/js/$1 [L]
+
+# Rediriger les autres assets vers le dossier parent
+RewriteRule ^assets/(.*)$ ../assets/$1 [L]
