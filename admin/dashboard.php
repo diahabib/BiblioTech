@@ -488,7 +488,7 @@ try {
                 </div>
                 <ul class="nav-menu">
                     <li><a href="../index.php" class="nav-link">Accueil</a></li>
-                    <li><a href="ressources.php" class="nav-link">Ressources</a></li>
+                    <li><a href="resources.php" class="nav-link">Ressources</a></li>
                     <li><a href="users.php" class="nav-link">Utilisateurs</a></li>
                     <li><a href="resources.php" class="nav-link">Gestion</a></li>
                     <li><a href="../auth/logout.php" class="nav-link">Déconnexion</a></li>

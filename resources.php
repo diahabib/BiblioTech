@@ -359,8 +359,8 @@ if (isset($_GET['id'])) {
                 </div>
                 <ul class="nav-menu">
                     <li><a href="index.php" class="nav-link">Accueil</a></li>
-                    <li><a href="ressources.php" class="nav-link active">Ressources</a></li>
-                    <li><a href="#filières" class="nav-link">Filières</a></li>
+                    <li><a href="resources.php" class="nav-link active">Ressources</a></li>
+                    <li><a href="filieres.php" class="nav-link">Filières</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                     <?php if ($is_logged_in): ?>
                         <li><a href="user/dashboard.php" class="nav-link">Mon Espace</a></li>
@@ -435,7 +435,7 @@ if (isset($_GET['id'])) {
                             <i class="fas fa-filter"></i>
                             Appliquer
                         </button>
-                        <a href="ressources.php" class="btn btn-outline">
+                        <a href="resources.php" class="btn btn-outline">
                             <i class="fas fa-times"></i>
                             Réinitialiser
                         </a>
@@ -450,7 +450,7 @@ if (isset($_GET['id'])) {
                         <i class="fas fa-search"></i>
                         <h3>Aucune ressource trouvée</h3>
                         <p>Essayez de modifier vos filtres ou votre recherche</p>
-                        <a href="ressources.php" class="btn btn-primary">
+                        <a href="resources.php" class="btn btn-primary">
                             Voir toutes les ressources
                         </a>
                     </div>
@@ -462,7 +462,7 @@ if (isset($_GET['id'])) {
                                     <?php echo htmlspecialchars($resource['filiere_name']); ?>
                                 </span>
                                 <h3 class="resource-title">
-                                    <a href="ressources.php?id=<?php echo $resource['id']; ?>" style="color: black; text-decoration: none;">
+                                    <a href="resources.php?id=<?php echo $resource['id']; ?>" style="color: black; text-decoration: none;">
                                         <?php echo htmlspecialchars($resource['title']); ?>
                                     </a>
                                 </h3>
@@ -516,7 +516,7 @@ if (isset($_GET['id'])) {
                                             <i class="fas fa-heart"></i>
                                         </button>
                                     <?php endif; ?>
-                                    <a href="ressources.php?id=<?php echo $resource['id']; ?>" class="btn-icon">
+                                    <a href="resources_details.php?id=<?php echo $resource['id']; ?>" class="btn-icon">
                                         <i class="fas fa-eye"></i>
                                     </a>
                                 </div>

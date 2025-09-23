@@ -411,7 +411,7 @@ try {
                 </div>
                 <ul class="nav-menu">
                     <li><a href="../index.php" class="nav-link">Accueil</a></li>
-                    <li><a href="../ressources.php" class="nav-link">Ressources</a></li>
+                    <li><a href="../resources.php" class="nav-link">Ressources</a></li>
                     <li><a href="profile.php" class="nav-link">Mon Profil</a></li>
                     <li><a href="../auth/logout.php" class="nav-link">Déconnexion</a></li>
                 </ul>
@@ -434,7 +434,7 @@ try {
                         <p>Bienvenue dans votre espace personnel BiblioTech</p>
                     </div>
                     <div class="user-actions">
-                        <a href="../ressources.php" class="btn btn-primary">
+                        <a href="../resources.php" class="btn btn-primary">
                             <i class="fas fa-search"></i>
                             Explorer les ressources
                         </a>
@@ -490,7 +490,7 @@ try {
                     Actions rapides
                 </h2>
                 <div class="actions-grid">
-                    <a href="../ressources.php" class="action-card">
+                    <a href="../resources.php" class="action-card">
                         <div class="action-icon">
                             <i class="fas fa-search"></i>
                         </div>
@@ -550,7 +550,7 @@ try {
                                 <i class="fas fa-heart-broken"></i>
                                 <h3>Aucun favori</h3>
                                 <p>Vous n'avez pas encore ajouté de ressources à vos favoris.</p>
-                                <a href="../ressources.php" class="btn btn-primary">
+                                <a href="../resources.php" class="btn btn-primary">
                                     Découvrir des ressources
                                 </a>
                             </div>
@@ -561,7 +561,7 @@ try {
                                         <i class="fas fa-file-alt"></i>
                                     </div>
                                     <div class="resource-info">
-                                        <a href="../ressources.php?id=<?php echo $resource['id']; ?>" class="resource-title">
+                                        <a href="../resources_details.php?id=<?php echo $resource['id']; ?>" class="resource-title">
                                             <?php echo htmlspecialchars($resource['title']); ?>
                                         </a>
                                         <div class="resource-meta">
@@ -611,7 +611,7 @@ try {
                                         <i class="fas fa-file-alt"></i>
                                     </div>
                                     <div class="resource-info">
-                                        <a href="../ressources.php?id=<?php echo $resource['id']; ?>" class="resource-title">
+                                        <a href="../resources_details.php?id=<?php echo $resource['id']; ?>" class="resource-title">
                                             <?php echo htmlspecialchars($resource['title']); ?>
                                         </a>
                                         <div class="resource-meta">
@@ -624,7 +624,7 @@ try {
                                                 onclick="addFavorite(<?php echo $resource['id']; ?>)">
                                             <i class="fas fa-heart"></i>
                                         </button>
-                                        <a href="../ressources.php?id=<?php echo $resource['id']; ?>" 
+                                        <a href="../resources_details.php?id=<?php echo $resource['id']; ?>" 
                                            class="btn-icon" title="Voir la ressource">
                                             <i class="fas fa-eye"></i>
                                         </a>
@@ -633,7 +633,7 @@ try {
                             <?php endforeach; ?>
                             
                             <div class="text-center" style="margin-top: var(--spacing-lg);">
-                                <a href="../ressources.php" class="btn btn-outline">
+                                <a href="../resources.php" class="btn btn-outline">
                                     Voir toutes les ressources
                                 </a>
                             </div>

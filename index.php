@@ -118,7 +118,7 @@ require_once 'includes/functions.php';
                     </div>
                     <h3>Fibre Optique</h3>
                     <p>Ressources spécialisées en télécommunications, réseaux et technologies optiques.</p>
-                    <a href="ressources.php?filiere=fibre" class="btn btn-outline">Explorer</a>
+                    <a href="resources.php?filiere=fibre" class="btn btn-outline">Explorer</a>
                 </div>
                 <div class="filiere-card">
                     <div class="filiere-icon">
@@ -126,7 +126,7 @@ require_once 'includes/functions.php';
                     </div>
                     <h3>Développement Web</h3>
                     <p>Formation complète en programmation web, frontend et backend.</p>
-                    <a href="ressources.php?filiere=web" class="btn btn-outline">Explorer</a>
+                    <a href="resources.php?filiere=web" class="btn btn-outline">Explorer</a>
                 </div>
                 <div class="filiere-card">
                     <div class="filiere-icon">
@@ -134,7 +134,7 @@ require_once 'includes/functions.php';
                     </div>
                     <h3>Design</h3>
                     <p>Créativité numérique, UX/UI, graphisme et design d'interface.</p>
-                    <a href="ressources.php?filiere=design" class="btn btn-outline">Explorer</a>
+                    <a href="resources.php?filiere=design" class="btn btn-outline">Explorer</a>
                 </div>
             </div>
         </div>

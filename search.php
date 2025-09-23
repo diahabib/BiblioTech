@@ -381,7 +381,7 @@ $pagination = paginate($total_results, $items_per_page, $page);
                 </div>
                 <ul class="nav-menu">
                     <li><a href="index.php" class="nav-link">Accueil</a></li>
-                    <li><a href="ressources.php" class="nav-link">Ressources</a></li>
+                    <li><a href="resources.php" class="nav-link">Ressources</a></li>
                     <li><a href="search.php" class="nav-link active">Recherche</a></li>
                     <?php if ($is_logged_in): ?>
                         <li><a href="user/dashboard.php" class="nav-link">Mon Espace</a></li>
@@ -499,7 +499,7 @@ $pagination = paginate($total_results, $items_per_page, $page);
                                     <?php echo htmlspecialchars($result['filiere_name']); ?>
                                 </span>
                                 <h3 class="result-title">
-                                    <a href="ressources.php?id=<?php echo $result['id']; ?>" style="color: inherit; text-decoration: none;">
+                                    <a href="resources.php?id=<?php echo $result['id']; ?>" style="color: inherit; text-decoration: none;">
                                         <?php echo highlight_search_term(htmlspecialchars($result['title']), $query); ?>
                                     </a>
                                 </h3>
