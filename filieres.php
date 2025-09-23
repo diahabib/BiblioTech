@@ -123,6 +123,16 @@ try {
             margin-bottom: var(--spacing-xl);
         }
         
+        .admin-header h1 {
+            color: var(--gray-100);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .admin-header p {
+            color: var(--gray-200);
+            margin: 0;
+        }
+        
         .admin-content {
             max-width: 1200px;
             margin: 0 auto;
@@ -137,10 +147,55 @@ try {
             margin-bottom: var(--spacing-xl);
         }
         
+        .filiere-form h2 {
+            color: var(--gray-200);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
         .form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: var(--spacing-lg);
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            color: var(--gray-300);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: var(--font-size-base);
+            transition: all var(--transition-fast);
+            background: white;
+            color: var(--gray-500);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-group small {
+            color: var(--gray-400);
+            font-size: var(--font-size-sm);
+            margin-top: var(--spacing-xs);
         }
         
         .filieres-table {
@@ -163,12 +218,13 @@ try {
             padding: var(--spacing-md);
             text-align: left;
             border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-500);
         }
         
         th {
             background: var(--gray-50);
             font-weight: 600;
-            color: var(--gray-700);
+            color: var(--gray-500);
         }
         
         .badge {
@@ -176,6 +232,7 @@ try {
             border-radius: var(--radius-sm);
             font-size: var(--font-size-xs);
             font-weight: 500;
+            color: white;
         }
         
         .badge-active {
@@ -188,11 +245,18 @@ try {
             color: white;
         }
         
+        .text-muted {
+            color: var(--gray-400);
+            font-style: italic;
+        }
+        
         .color-badge {
             width: 20px;
             height: 20px;
             border-radius: 50%;
             display: inline-block;
+            margin-right: var(--spacing-sm);
+            border: 2px solid var(--gray-200);
         }
         
         .action-buttons {
@@ -206,7 +270,7 @@ try {
             border: none;
             border-radius: var(--radius-md);
             background: var(--gray-100);
-            color: var(--gray-600);
+            color: var(--gray-500);
             cursor: pointer;
             transition: all var(--transition-fast);
             display: flex;
@@ -236,6 +300,15 @@ try {
             font-size: 4rem;
             color: var(--gray-300);
             margin-bottom: var(--spacing-lg);
+        }
+        
+        .empty-state h3 {
+            color: var(--gray-500);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .empty-state p {
+            color: var(--gray-400);
         }
         
         .modal {
@@ -268,12 +341,29 @@ try {
             margin-bottom: var(--spacing-lg);
         }
         
+        .modal-header h3 {
+            color: var(--gray-500);
+            margin: 0;
+        }
+        
         .modal-close {
             background: none;
             border: none;
             font-size: var(--font-size-xl);
             cursor: pointer;
-            color: var(--gray-600);
+            color: var(--gray-500);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .form-actions .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
         }
     </style>
 </head>
@@ -288,8 +378,8 @@ try {
                 </div>
                 <ul class="nav-menu">
                     <li><a href="../index.php" class="nav-link">Accueil</a></li>
-                    <li><a href="users.php" class="nav-link">Utilisateurs</a></li>
-                    <li><a href="resources.php" class="nav-link">Ressources</a></li>
+                    <li><a href="./admin/users.php" class="nav-link">Utilisateurs</a></li>
+                    <li><a href="./admin/resources.php" class="nav-link">Ressources</a></li>
                     <li><a href="filieres.php" class="nav-link active">Filières</a></li>
                     <li><a href="../auth/logout.php" class="nav-link">Déconnexion</a></li>
                 </ul>

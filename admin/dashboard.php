@@ -95,8 +95,8 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - BiblioTech</title>
     <meta name="description" content="Administration BiblioTech">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -122,12 +122,12 @@ try {
         }
         
         .admin-welcome h1 {
-            color: var(--gray-800);
+            color: var(--gray-300);
             margin-bottom: var(--spacing-sm);
         }
         
         .admin-welcome p {
-            color: var(--gray-600);
+            color: var(--gray-100);
             margin-bottom: 0;
         }
         
@@ -193,12 +193,12 @@ try {
         .stat-number {
             font-size: var(--font-size-3xl);
             font-weight: 700;
-            color: var(--gray-800);
+            color: var(--gray-600);
             margin-bottom: var(--spacing-sm);
         }
         
         .stat-label {
-            color: var(--gray-600);
+            color: var(--gray-400);
             font-weight: 500;
         }
         
@@ -287,7 +287,7 @@ try {
         
         .data-title {
             font-weight: 600;
-            color: var(--gray-800);
+            color: var(--gray-400);
             margin-bottom: var(--spacing-xs);
         }
         
@@ -582,7 +582,7 @@ try {
                         </div>
                     </a>
                     
-                    <a href="resources.php" class="action-card">
+                    <a href="./resources.php" class="action-card">
                         <div class="action-icon">
                             <i class="fas fa-upload"></i>
                         </div>
@@ -590,9 +590,8 @@ try {
                             <h4>Ajouter une ressource</h4>
                             <p>Partager du contenu</p>
                         </div>
-                    </a>
                     
-                    <a href="reports.php" class="action-card">
+                    <!--<a href="reports.php" class="action-card">
                         <div class="action-icon">
                             <i class="fas fa-chart-bar"></i>
                         </div>
@@ -601,6 +600,7 @@ try {
                             <p>Analyser les données</p>
                         </div>
                     </a>
+                    </a>!-->
                     
                     <a href="settings.php" class="action-card">
                         <div class="action-icon">
@@ -623,7 +623,7 @@ try {
                             <i class="fas fa-clock"></i>
                             Dernières activités
                         </h2>
-                        <a href="activity.php" class="btn btn-outline">Voir tout</a>
+                        <!--<a href="activity.php" class="btn btn-outline">Voir tout</a>-->
                     </div>
                     <div class="section-content">
                         <div class="data-item">
@@ -740,6 +740,6 @@ try {
         </div>
     </div>
 
-    <script src="assets/js/main.js"></script>
+    <script src="../assets/js/main.js"></script>
 </body>
 </html>

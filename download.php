@@ -70,21 +70,27 @@ if ($resource['type'] === 'link' && !empty($resource['external_url'])) {
     // Redirection pour les liens externes
     header('Location: ' . $resource['external_url']);
     exit;
-} else if (!empty($resource['file_path']) && file_exists($resource['file_path'])) {
-    // Téléchargement de fichier
-    $filename = $resource['file_name'] ?: basename($resource['file_path']);
-    $filesize = $resource['file_size'] ?: filesize($resource['file_path']);
-    
-    // Headers pour le téléchargement
-    header('Content-Type: application/octet-stream');
-    header('Content-Disposition: attachment; filename="' . $filename . '"');
-    header('Content-Length: ' . $filesize);
-    header('Cache-Control: must-revalidate');
-    header('Pragma: public');
-    
-    // Lire et output le fichier
-    readfile($resource['file_path']);
-    exit;
+} else if (!empty($resource['file_path'])) {
+    // Normaliser et restreindre au dossier uploads
+    $uploadsRoot = realpath(__DIR__ . '/uploads');
+    $requestedPath = realpath($resource['file_path']);
+
+    if ($uploadsRoot && $requestedPath && strpos($requestedPath, $uploadsRoot) === 0 && file_exists($requestedPath)) {
+        $filename = $resource['file_name'] ?: basename($requestedPath);
+        $filesize = $resource['file_size'] ?: filesize($requestedPath);
+
+        header('Content-Type: application/octet-stream');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Length: ' . $filesize);
+        header('Cache-Control: must-revalidate');
+        header('Pragma: public');
+
+        readfile($requestedPath);
+        exit;
+    } else {
+        header('HTTP/1.0 403 Forbidden');
+        die('Accès au fichier refusé');
+    }
 } else {
     header('HTTP/1.0 404 Not Found');
     die('Fichier non disponible');

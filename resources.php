@@ -106,24 +106,7 @@ try {
 $total_pages = ceil($total_resources / $items_per_page);
 $pagination = paginate($total_resources, $items_per_page, $page);
 
-// Enregistrer la vue si une ressource spécifique est consultée
-if (isset($_GET['id'])) {
-    $resource_id = intval($_GET['id']);
-    try {
-        $view_stmt = $pdo->prepare("
-            INSERT INTO resource_views (user_id, resource_id, ip_address, user_agent) 
-            VALUES (?, ?, ?, ?)
-        ");
-        $view_stmt->execute([
-            $user_id,
-            $resource_id,
-            $_SERVER['REMOTE_ADDR'],
-            $_SERVER['HTTP_USER_AGENT'] ?? ''
-        ]);
-    } catch (PDOException $e) {
-        error_log("Erreur enregistrement vue: " . $e->getMessage());
-    }
-}
+// (supprimé) l'enregistrement des vues ne se fait que sur la page de détails
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -133,6 +116,7 @@ if (isset($_GET['id'])) {
     <title>Ressources - BiblioTech</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/resources.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -553,19 +537,5 @@ if (isset($_GET['id'])) {
     </div>
 
     <script src="assets/js/main.js"></script>
-    <?php if ($is_logged_in): ?>
-    <form method="POST" action="favorites.php" style="display: inline;">
-        <input type="hidden" name="resource_id" value="<?php echo $resource['id']; ?>">
-        <?php if ($resource['is_favorite']): ?>
-            <button type="submit" name="remove_favorite" class="btn-favorite active" title="Retirer des favoris">
-                <i class="fas fa-heart"></i>
-            </button>
-        <?php else: ?>
-            <button type="submit" name="add_favorite" class="btn-favorite" title="Ajouter aux favoris">
-                <i class="fas fa-heart"></i>
-            </button>
-        <?php endif; ?>
-    </form>
-<?php endif; ?>
 </body>
 </html>

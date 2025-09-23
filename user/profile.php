@@ -313,7 +313,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
                 </div>
                 <ul class="nav-menu">
                     <li><a href="../index.php" class="nav-link">Accueil</a></li>
-                    <li><a href="../ressources.php" class="nav-link">Ressources</a></li>
+                    <li><a href="../resources.php" class="nav-link">Ressources</a></li>
                     <li><a href="dashboard.php" class="nav-link">Tableau de bord</a></li>
                     <li><a href="favorites.php" class="nav-link">Favoris</a></li>
                     <li><a href="profile.php" class="nav-link active">Mon Profil</a></li>

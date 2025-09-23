@@ -26,7 +26,7 @@ require_once 'includes/functions.php';
                 <ul class="nav-menu">
                     <li><a href="#accueil" class="nav-link">Accueil</a></li>
                     <li><a href="./resources.php" class="nav-link">Ressources</a></li>
-                    <li><a href="./filieres.php" class="nav-link">Filières</a></li>
+                    <li><a href="./resources.php" class="nav-link">Filières</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                     <?php if (isset($_SESSION['user_id'])): ?>
                         <li><a href="user/dashboard.php" class="nav-link">Mon Espace</a></li>

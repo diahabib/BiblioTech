@@ -147,260 +147,111 @@ $pagination = paginate($total_users, $items_per_page, $page);
     <title>Gestion des Utilisateurs - BiblioTech</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
     <style>
-        .admin-container {
-            min-height: 100vh;
-            background: var(--gray-50);
-            padding-top: 80px;
-        }
-        
-        .admin-header {
-            background: white;
-            padding: var(--spacing-xl) 0;
-            border-bottom: 1px solid var(--gray-200);
-            margin-bottom: var(--spacing-xl);
-        }
-        
+        /* Renforcement des couleurs (lisibilité) spécifiques à cette page */
+        .admin-container,
         .admin-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 var(--spacing-md);
+            color: var(--gray-300);
         }
-        
-        .filters-card {
-            background: white;
-            padding: var(--spacing-xl);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-md);
-            margin-bottom: var(--spacing-xl);
+
+        .users-table td {
+            color: var(--gray-200);
         }
-        
-        .filters-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--spacing-lg);
-        }
-        
-        .users-table {
-            background: white;
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-md);
-            overflow: hidden;
-        }
-        
-        .table-responsive {
-            overflow-x: auto;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        th, td {
-            padding: var(--spacing-md);
-            text-align: left;
-            border-bottom: 1px solid var(--gray-200);
-        }
-        
-        th {
-            background: var(--gray-50);
-            font-weight: 600;
-            color: var(--gray-700);
-        }
-        
-        .badge {
-            padding: var(--spacing-xs) var(--spacing-sm);
-            border-radius: var(--radius-sm);
-            font-size: var(--font-size-xs);
-            font-weight: 500;
-        }
-        
-        .badge-admin {
-            background: var(--error-color);
-            color: white;
-        }
-        
-        .badge-teacher {
-            background: var(--info-color);
-            color: white;
-        }
-        
-        .badge-student {
-            background: var(--success-color);
-            color: white;
-        }
-        
-        .badge-active {
-            background: var(--success-color);
-            color: white;
-        }
-        
-        .badge-inactive {
-            background: var(--gray-400);
-            color: white;
-        }
-        
-        .user-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 600;
-            font-size: var(--font-size-lg);
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-md);
-        }
-        
-        .user-details {
-            line-height: 1.4;
-        }
-        
+
         .user-name {
-            font-weight: 600;
-            color: var(--gray-800);
+            color: var(--gray-100);
         }
-        
+
         .user-email {
-            font-size: var(--font-size-sm);
-            color: var(--gray-600);
+            color: var(--gray-300);
         }
-        
-        .user-stats {
-            display: flex;
-            gap: var(--spacing-md);
-            margin-top: var(--spacing-xs);
+
+        .user-stats .stat {
+            color: var(--gray-400);
         }
-        
-        .stat {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            font-size: var(--font-size-xs);
+
+        .page-link {
             color: var(--gray-500);
         }
-        
-        .action-buttons {
-            display: flex;
-            gap: var(--spacing-sm);
+
+        /* Améliorations de style pour les formulaires (filtres et lignes) */
+        .filters-card label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 500;
+            color: var(--gray-100);
         }
-        
-        .btn-icon {
-            width: 32px;
-            height: 32px;
-            border: none;
-            border-radius: var(--radius-md);
-            background: var(--gray-100);
-            color: var(--gray-600);
-            cursor: pointer;
-            transition: all var(--transition-fast);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .btn-icon:hover {
-            background: var(--primary-color);
-            color: white;
-        }
-        
-        .btn-icon.delete:hover {
-            background: var(--error-color);
-        }
-        
-        .btn-icon.warning:hover {
-            background: var(--warning-color);
-        }
-        
+
+        .filters-card .form-input,
+        .filters-card .form-select,
         .role-select {
-            padding: var(--spacing-xs);
-            border: 1px solid var(--gray-300);
-            border-radius: var(--radius-sm);
-            font-size: var(--font-size-sm);
-        }
-        
-        .pagination {
-            display: flex;
-            justify-content: center;
-            gap: var(--spacing-sm);
-            padding: var(--spacing-xl);
-        }
-        
-        .page-link {
+            width: 100%;
             padding: var(--spacing-sm) var(--spacing-md);
-            border: 1px solid var(--gray-300);
+            border: 2px solid var(--gray-300);
             border-radius: var(--radius-md);
-            color: var(--gray-700);
-            text-decoration: none;
+            background: #ffffff;
+            color: var(--gray-500);
+            font-family: inherit;
+            font-size: var(--font-size-base);
             transition: all var(--transition-fast);
         }
-        
-        .page-link:hover,
-        .page-link.active {
-            background: var(--primary-color);
-            color: white;
+
+        .filters-card .form-input::placeholder {
+            color: var(--gray-500);
+        }
+
+        .filters-card .form-input:focus,
+        .filters-card .form-select:focus,
+        .role-select:focus {
+            outline: none;
             border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            background: #ffffff;
         }
-        
-        .empty-state {
-            text-align: center;
-            padding: var(--spacing-3xl);
+
+        /* Selecteur de rôle dans le tableau */
+        .role-select {
+            min-width: 140px;
+            color: var(--gray-400);
+            background: #ffffff;
         }
-        
-        .empty-state i {
-            font-size: 4rem;
-            color: var(--gray-300);
-            margin-bottom: var(--spacing-lg);
+
+        .role-select:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: var(--gray-100);
         }
-        
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
+
+        /* Boutons icône d'action */
+        .btn-icon {
+            border: 1px solid var(--gray-200);
+            background: #ffffff;
         }
-        
-        .modal-content {
-            background: white;
-            padding: var(--spacing-xl);
-            border-radius: var(--radius-xl);
-            max-width: 500px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
+
+        .btn-icon.edit { color: var(--gray-500); }
+        .btn-icon.delete { color: var(--gray-500); }
+        .btn-icon.warning { color: var(--gray-500); }
+
+        .btn-icon:hover {
+            border-color: transparent;
         }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--spacing-lg);
+
+        /* Boutons de la barre de filtres */
+        .filters-card .btn.btn-primary {
+            min-height: 42px;
         }
-        
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: var(--font-size-xl);
-            cursor: pointer;
-            color: var(--gray-600);
+
+        .filters-card .btn.btn-outline {
+            min-height: 42px;
         }
+
+        /* Espacements fins */
+        .filters-grid > div { align-self: end; }
+        .users-table select.role-select { margin-right: var(--spacing-sm); }
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <!-- Header -->

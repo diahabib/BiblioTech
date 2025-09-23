@@ -109,6 +109,7 @@ $pagination = paginate($total_resources, $items_per_page, $page);
     <title>Gestion des Ressources - BiblioTech</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -125,8 +126,18 @@ $pagination = paginate($total_resources, $items_per_page, $page);
             margin-bottom: var(--spacing-xl);
         }
         
+        .admin-header h1 {
+            color: var(--gray-100);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .admin-header p {
+            color: var(--gray-200);
+            margin: 0;
+        }
+        
         .admin-content {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 var(--spacing-md);
         }
@@ -143,6 +154,34 @@ $pagination = paginate($total_resources, $items_per_page, $page);
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: var(--spacing-lg);
+            align-items: end;
+        }
+        
+        .filters-card label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            color: var(--gray-300);
+        }
+        
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: var(--font-size-base);
+            transition: all var(--transition-fast);
+            background: white;
+            color: var(--gray-500);
+        }
+        
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
         
         .resources-table {
@@ -165,12 +204,13 @@ $pagination = paginate($total_resources, $items_per_page, $page);
             padding: var(--spacing-md);
             text-align: left;
             border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-300);
         }
         
         th {
             background: var(--gray-50);
             font-weight: 600;
-            color: var(--gray-700);
+            color: var(--gray-500);
         }
         
         .badge {
@@ -178,6 +218,7 @@ $pagination = paginate($total_resources, $items_per_page, $page);
             border-radius: var(--radius-sm);
             font-size: var(--font-size-xs);
             font-weight: 500;
+            color: white;
         }
         
         .badge-public {
@@ -201,12 +242,13 @@ $pagination = paginate($total_resources, $items_per_page, $page);
             border: none;
             border-radius: var(--radius-md);
             background: var(--gray-100);
-            color: var(--gray-600);
+            color: var(--gray-500);
             cursor: pointer;
             transition: all var(--transition-fast);
             display: flex;
             align-items: center;
             justify-content: center;
+            text-decoration: none;
         }
         
         .btn-icon:hover {
@@ -218,27 +260,99 @@ $pagination = paginate($total_resources, $items_per_page, $page);
             background: var(--error-color);
         }
         
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-3xl);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--gray-300);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .empty-state h3 {
+            color: var(--gray-500);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .empty-state p {
+            color: var(--gray-400);
+        }
+        
         .pagination {
             display: flex;
             justify-content: center;
             gap: var(--spacing-sm);
-            padding: var(--spacing-xl);
+            padding: var(--spacing-lg);
         }
         
         .page-link {
-            padding: var(--spacing-sm) var(--spacing-md);
-            border: 1px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--gray-200);
             border-radius: var(--radius-md);
-            color: var(--gray-700);
+            color: var(--gray-500);
             text-decoration: none;
             transition: all var(--transition-fast);
         }
         
-        .page-link:hover,
+        .page-link:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
         .page-link.active {
             background: var(--primary-color);
-            color: white;
             border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        small {
+            color: var(--gray-400);
+            font-size: var(--font-size-sm);
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: end;
         }
     </style>
 </head>
@@ -321,12 +435,12 @@ $pagination = paginate($total_resources, $items_per_page, $page);
                         </select>
                     </div>
                     
-                    <div style="display: flex; align-items: end;">
+                    <div class="filter-actions">
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-filter"></i>
                             Filtrer
                         </button>
-                        <a href="resources.php" class="btn btn-outline" style="margin-left: 10px;">
+                        <a href="resources.php" class="btn btn-outline">
                             <i class="fas fa-times"></i>
                             Réinitialiser
                         </a>
@@ -352,9 +466,10 @@ $pagination = paginate($total_resources, $items_per_page, $page);
                         <tbody>
                             <?php if (empty($resources)): ?>
                                 <tr>
-                                    <td colspan="7" style="text-align: center; padding: var(--spacing-xl);">
-                                        <i class="fas fa-inbox" style="font-size: 3rem; color: var(--gray-300); margin-bottom: var(--spacing-md); display: block;"></i>
-                                        <p>Aucune ressource trouvée</p>
+                                    <td colspan="7" class="empty-state">
+                                        <i class="fas fa-inbox"></i>
+                                        <h3>Aucune ressource trouvée</h3>
+                                        <p>Commencez par ajouter une ressource</p>
                                     </td>
                                 </tr>
                             <?php else: ?>
@@ -379,7 +494,7 @@ $pagination = paginate($total_resources, $items_per_page, $page);
                                         </td>
                                         <td>
                                             <div class="action-buttons">
-                                                <a href="../ressources.php?id=<?php echo $resource['id']; ?>" 
+                                                <a href="../resources_details.php?id=<?php echo $resource['id']; ?>" 
                                                    class="btn-icon" title="Voir">
                                                     <i class="fas fa-eye"></i>
                                                 </a>

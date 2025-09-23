@@ -191,7 +191,7 @@ try {
                 </div>
                 <ul class="nav-menu">
                     <li><a href="../index.php" class="nav-link">Accueil</a></li>
-                    <li><a href="../ressources.php" class="nav-link">Ressources</a></li>
+                    <li><a href="../resources.php" class="nav-link">Ressources</a></li>
                     <li><a href="dashboard.php" class="nav-link">Tableau de bord</a></li>
                     <li><a href="favorites.php" class="nav-link active">Mes Favoris</a></li>
                     <li><a href="../auth/logout.php" class="nav-link">Déconnexion</a></li>
@@ -235,7 +235,7 @@ try {
                         <i class="fas fa-heart"></i>
                         <h3>Aucun favori</h3>
                         <p>Vous n'avez pas encore ajouté de ressources à vos favoris.</p>
-                        <a href="../ressources.php" class="btn btn-primary">
+                        <a href="../resources.php" class="btn btn-primary">
                             <i class="fas fa-search"></i>
                             Explorer les ressources
                         </a>
@@ -245,7 +245,7 @@ try {
                         <div class="favorite-card">
                             <div class="favorite-header">
                                 <h3 class="favorite-title">
-                                    <a href="../ressources.php?id=<?php echo $favorite['id']; ?>" 
+                                    <a href="../resources.php?id=<?php echo $favorite['id']; ?>" 
                                        style="color: inherit; text-decoration: none;">
                                         <?php echo htmlspecialchars($favorite['title']); ?>
                                     </a>
@@ -276,7 +276,7 @@ try {
                                 </div>
                                 
                                 <div class="action-buttons">
-                                    <a href="../ressources.php?id=<?php echo $favorite['id']; ?>" 
+                                    <a href="../resources.php?id=<?php echo $favorite['id']; ?>" 
                                        class="btn btn-primary btn-sm">
                                         <i class="fas fa-eye"></i>
                                         Voir
