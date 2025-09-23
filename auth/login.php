@@ -2,6 +2,7 @@
 session_start();
 require_once '../includes/config.php';
 require_once '../includes/functions.php';
+require_once '../includes/language_simple.php';
 
 // Rediriger si déjà connecté
 if (is_logged_in()) {
@@ -18,9 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     // Validation des champs
     if (empty($email) || empty($password)) {
-        $error = 'Veuillez remplir tous les champs';
+        $error = __('messages.error.required_fields');
     } elseif (!validate_email($email)) {
-        $error = 'Veuillez entrer une adresse email valide';
+        $error = __('messages.error.invalid_email');
     } else {
         try {
             // Vérifier les identifiants
@@ -40,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_name'] = $user['first_name'] . ' ' . $user['last_name'];
                 
                 // Logger l'action
-                log_user_action($user['id'], 'login', 'Connexion réussie');
+                log_user_action($user['id'], 'login', __('messages.success.login_success'));
                 
                 // Redirection selon le rôle
                 if ($user['role'] === 'admin') {
@@ -49,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     redirect('../user/dashboard.php');
                 }
             } else {
-                $error = 'Email ou mot de passe incorrect';
+                $error = __('messages.error.login_failed');
             }
         } catch (PDOException $e) {
             $error = 'Erreur lors de la connexion. Veuillez réessayer.';
@@ -59,34 +60,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html <?php echo get_dir_attribute(); ?> lang="<?php echo get_current_language(); ?>" class="<?php echo get_rtl_class(); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion - BiblioTech</title>
-    <meta name="description" content="Connectez-vous à votre compte BiblioTech">
+    <title><?php echo __('auth.login_title'); ?> - <?php echo __('site.name'); ?></title>
+    <meta name="description" content="<?php echo __('auth.login_subtitle'); ?>">
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <style>
+        body {
+            font-family: <?php echo is_rtl() ? "'Noto Sans Arabic', 'Inter', sans-serif" : "'Inter', sans-serif"; ?>;
+        }
+    </style>
 </head>
 <body>
     <div class="auth-container">
         <a href="../index.php" class="back-home">
             <i class="fas fa-arrow-left"></i>
-            Retour à l'accueil
+            <?php echo __('common.back'); ?> <?php echo __('navigation.home'); ?>
         </a>
         
         <div class="auth-card">
             <div class="auth-header">
                 <div class="auth-logo">
                     <i class="fas fa-book-open"></i>
-                    <span>BiblioTech</span>
+                    <span><?php echo __('site.name'); ?></span>
                 </div>
-                <h1 class="auth-title">Connexion</h1>
-                <p class="auth-subtitle">Accédez à votre espace personnel</p>
+                <h1 class="auth-title"><?php echo __('auth.login_title'); ?></h1>
+                <p class="auth-subtitle"><?php echo __('auth.login_subtitle'); ?></p>
             </div>
             
             <?php if ($error): ?>
@@ -105,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             <form class="auth-form" method="POST" action="">
                 <div class="form-group">
-                    <label for="email" class="form-label">Adresse email</label>
+                    <label for="email" class="form-label"><?php echo __('auth.email'); ?></label>
                     <input 
                         type="email" 
                         id="email" 
@@ -119,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 
                 <div class="form-group">
-                    <label for="password" class="form-label">Mot de passe</label>
+                    <label for="password" class="form-label"><?php echo __('auth.password'); ?></label>
                     <input 
                         type="password" 
                         id="password" 
@@ -134,14 +141,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="form-actions">
                     <label class="form-checkbox">
                         <input type="checkbox" name="remember" value="1">
-                        <span>Se souvenir de moi</span>
+                        <span><?php echo __('auth.remember_me'); ?></span>
                     </label>
-                    <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                    <a href="#" class="forgot-password"><?php echo __('auth.forgot_password'); ?></a>
                 </div>
                 
                 <button type="submit" class="auth-submit">
                     <i class="fas fa-sign-in-alt"></i>
-                    Se connecter
+                    <?php echo __('auth.login_button'); ?>
                 </button>
             </form>
             
@@ -150,8 +157,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             
             <div class="auth-footer">
-                <p>Vous n'avez pas de compte ? 
-                    <a href="register.php">Créer un compte</a>
+                <p><?php echo __('auth.no_account'); ?> 
+                    <a href="register.php"><?php echo __('auth.register_button'); ?></a>
                 </p>
             </div>
         </div>

@@ -1,17 +1,20 @@
 <?php
-// Composant de sélection de langue
-require_once 'language.php';
+// Composant de sélection de langue simplifié
+$current_lang = $_SESSION['language'] ?? 'fr';
+$available_langs = ['fr', 'ar'];
 
-$lang_manager = LanguageManager::getInstance();
-$current_lang = $lang_manager->getCurrentLanguage();
-$available_langs = $lang_manager->getAvailableLanguages();
+// Noms des langues
+$lang_names = [
+    'fr' => 'Français',
+    'ar' => 'العربية'
+];
 ?>
 
 <div class="language-switcher">
     <div class="language-dropdown">
         <button class="language-toggle" onclick="toggleLanguageDropdown()">
             <i class="fas fa-globe"></i>
-            <span><?php echo $lang_manager->getLanguageName($current_lang); ?></span>
+            <span><?php echo $lang_names[$current_lang]; ?></span>
             <i class="fas fa-chevron-down"></i>
         </button>
         
@@ -27,7 +30,7 @@ $available_langs = $lang_manager->getAvailableLanguages();
                             🇸🇦
                         <?php endif; ?>
                     </span>
-                    <span class="language-name"><?php echo $lang_manager->getLanguageName($lang); ?></span>
+                    <span class="language-name"><?php echo $lang_names[$lang]; ?></span>
                     <?php if ($lang === $current_lang): ?>
                         <i class="fas fa-check"></i>
                     <?php endif; ?>

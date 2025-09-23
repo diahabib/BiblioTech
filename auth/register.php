@@ -2,6 +2,7 @@
 session_start();
 require_once '../includes/config.php';
 require_once '../includes/functions.php';
+require_once '../includes/language_simple.php';
 
 // Rediriger si déjà connecté
 if (is_logged_in()) {
@@ -70,18 +71,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html <?php echo get_dir_attribute(); ?> lang="<?php echo get_current_language(); ?>" class="<?php echo get_rtl_class(); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - BiblioTech</title>
-    <meta name="description" content="Créez votre compte BiblioTech">
+    <title><?php echo __('auth.register_title'); ?> - <?php echo __('site.name'); ?></title>
+    <meta name="description" content="<?php echo __('auth.register_subtitle'); ?>">
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <style>
+        body {
+            font-family: <?php echo is_rtl() ? "'Noto Sans Arabic', 'Inter', sans-serif" : "'Inter', sans-serif"; ?>;
+        }
+    </style>
 </head>
 <body>
     <div class="auth-container">

@@ -23,6 +23,11 @@ class LanguageManager {
      * Charge la langue actuelle
      */
     private function loadLanguage() {
+        // S'assurer que la session est démarrée
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        
         // Déterminer la langue actuelle
         if (isset($_SESSION['language'])) {
             $this->current_language = $_SESSION['language'];

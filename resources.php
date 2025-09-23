@@ -2,6 +2,7 @@
 session_start();
 require_once 'includes/config.php';
 require_once 'includes/functions.php';
+require_once 'includes/language_simple.php';
 
 // Vérifier si l'utilisateur est connecté (optionnel - certaines ressources peuvent être publiques)
 $is_logged_in = is_logged_in();
@@ -109,17 +110,22 @@ $pagination = paginate($total_resources, $items_per_page, $page);
 // (supprimé) l'enregistrement des vues ne se fait que sur la page de détails
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html <?php echo get_dir_attribute(); ?> lang="<?php echo get_current_language(); ?>" class="<?php echo get_rtl_class(); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ressources - BiblioTech</title>
+    <title><?php echo __('resources.title'); ?> - <?php echo __('site.name'); ?></title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="stylesheet" href="assets/css/resources.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        body {
+            font-family: <?php echo is_rtl() ? "'Noto Sans Arabic', 'Inter', sans-serif" : "'Inter', sans-serif"; ?>;
+        }
         .resources-container {
             min-height: 100vh;
             background: var(--gray-50);
@@ -339,20 +345,21 @@ $pagination = paginate($total_resources, $items_per_page, $page);
             <div class="nav-container">
                 <div class="nav-brand">
                     <i class="fas fa-book-open"></i>
-                    <span>BiblioTech</span>
+                    <span><?php echo __('site.name'); ?></span>
                 </div>
                 <ul class="nav-menu">
-                    <li><a href="index.php" class="nav-link">Accueil</a></li>
-                    <li><a href="resources.php" class="nav-link active">Ressources</a></li>
-                    <li><a href="filieres.php" class="nav-link">Filières</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="index.php" class="nav-link"><?php echo __('navigation.home'); ?></a></li>
+                    <li><a href="resources.php" class="nav-link active"><?php echo __('navigation.resources'); ?></a></li>
+                    <li><a href="resources.php" class="nav-link"><?php echo __('navigation.filieres'); ?></a></li>
+                    <li><a href="#contact" class="nav-link"><?php echo __('navigation.contact'); ?></a></li>
                     <?php if ($is_logged_in): ?>
-                        <li><a href="user/dashboard.php" class="nav-link">Mon Espace</a></li>
-                        <li><a href="auth/logout.php" class="nav-link">Déconnexion</a></li>
+                        <li><a href="user/dashboard.php" class="nav-link"><?php echo __('navigation.dashboard'); ?></a></li>
+                        <li><a href="auth/logout.php" class="nav-link"><?php echo __('navigation.logout'); ?></a></li>
                     <?php else: ?>
-                        <li><a href="auth/login.php" class="nav-link btn-login">Connexion</a></li>
+                        <li><a href="auth/login.php" class="nav-link btn-login"><?php echo __('navigation.login'); ?></a></li>
                     <?php endif; ?>
                 </ul>
+                <?php include 'includes/language_switcher.php'; ?>
                 <div class="hamburger">
                     <span></span>
                     <span></span>
@@ -366,8 +373,8 @@ $pagination = paginate($total_resources, $items_per_page, $page);
         <!-- Header -->
         <div class="resources-header">
             <div class="container">
-                <h1>Ressources Pédagogiques</h1>
-                <p>Découvrez toutes les ressources disponibles pour votre formation</p>
+                <h1><?php echo __('resources.title'); ?></h1>
+                <p><?php echo __('resources.subtitle'); ?></p>
             </div>
         </div>
 

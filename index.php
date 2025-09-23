@@ -1,10 +1,10 @@
 <?php
 require_once 'includes/config.php';
 require_once 'includes/functions.php';
-require_once 'includes/language.php';
+require_once 'includes/language_simple.php';
 ?>
 <!DOCTYPE html>
-<html <?php echo get_dir_attribute(); ?> lang="<?php echo LanguageManager::getInstance()->getCurrentLanguage(); ?>" class="<?php echo get_rtl_class(); ?>">
+<html <?php echo get_dir_attribute(); ?> lang="<?php echo get_current_language(); ?>" class="<?php echo get_rtl_class(); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,7 +34,7 @@ require_once 'includes/language.php';
                 <ul class="nav-menu">
                     <li><a href="#accueil" class="nav-link"><?php echo __('navigation.home'); ?></a></li>
                     <li><a href="./resources.php" class="nav-link"><?php echo __('navigation.resources'); ?></a></li>
-                    <li><a href="./resources.php" class="nav-link"><?php echo __('navigation.filieres'); ?></a></li>
+                    <li><a href="./filieres.php" class="nav-link"><?php echo __('navigation.filieres'); ?></a></li>
                     <li><a href="#contact" class="nav-link"><?php echo __('navigation.contact'); ?></a></li>
                     <?php if (isset($_SESSION['user_id'])): ?>
                         <li><a href="user/dashboard.php" class="nav-link"><?php echo __('navigation.dashboard'); ?></a></li>
@@ -43,7 +43,7 @@ require_once 'includes/language.php';
                         <li><a href="auth/login.php" class="nav-link btn-login"><?php echo __('navigation.login'); ?></a></li>
                     <?php endif; ?>
                 </ul>
-                <?php include 'includes/language_switcher.php'; ?>
+                <?php include 'includes/language_switcher_ultra_simple.php'; ?>
                 <div class="hamburger">
                     <span></span>
                     <span></span>

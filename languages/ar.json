@@ -37,6 +37,7 @@
     "have_account": "لديك حساب بالفعل؟",
     "login_button": "تسجيل الدخول",
     "register_button": "التسجيل",
+    "remember_me": "تذكرني",
     "password_strength": "قوة كلمة المرور",
     "password_requirements": "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل وحرف ورقم"
   },
@@ -55,6 +56,7 @@
   },
   "resources": {
     "title": "الموارد",
+    "subtitle": "اكتشف جميع الموارد المتاحة لتدريبك",
     "add_resource": "إضافة مورد",
     "search_placeholder": "البحث عن مورد...",
     "filter_by_filiere": "تصفية حسب التخصص",
@@ -191,7 +193,10 @@
     "items_per_page": "عنصر في الصفحة",
     "showing": "عرض",
     "to": "إلى",
-    "results": "نتائج"
+    "results": "نتائج",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "all_rights_reserved": "جميع الحقوق محفوظة"
   },
   "home": {
     "hero_title": "اكتشف <span class=\"highlight\">المكتبة الرقمية</span> للغد",
