@@ -1,0 +1,282 @@
+/* ===== SUPPORT RTL POUR L'ARABE ===== */
+
+/* Classe RTL générale */
+.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Inversion des marges et paddings */
+.rtl .ml-auto { margin-left: 0 !important; margin-right: auto !important; }
+.rtl .mr-auto { margin-right: 0 !important; margin-left: auto !important; }
+.rtl .pl-0 { padding-left: 0 !important; padding-right: 0 !important; }
+.rtl .pr-0 { padding-right: 0 !important; padding-left: 0 !important; }
+
+/* Navigation */
+.rtl .nav-menu {
+    flex-direction: row-reverse;
+}
+
+.rtl .nav-brand {
+    flex-direction: row-reverse;
+}
+
+.rtl .nav-brand i {
+    margin-left: var(--spacing-sm);
+    margin-right: 0;
+}
+
+/* Grilles et flexbox */
+.rtl .hero-container {
+    direction: rtl;
+}
+
+.rtl .features-grid,
+.rtl .filieres-grid,
+.rtl .stats-grid,
+.rtl .contact-content {
+    direction: rtl;
+}
+
+/* Formulaires */
+.rtl .form-group label {
+    text-align: right;
+}
+
+.rtl .form-input,
+.rtl .form-select,
+.rtl .form-textarea {
+    text-align: right;
+}
+
+.rtl .checkbox-label {
+    flex-direction: row-reverse;
+}
+
+.rtl .checkbox-label .checkmark {
+    margin-left: var(--spacing-sm);
+    margin-right: 0;
+}
+
+/* Boutons */
+.rtl .btn {
+    flex-direction: row-reverse;
+}
+
+.rtl .btn i {
+    margin-left: var(--spacing-sm);
+    margin-right: 0;
+}
+
+/* Icônes dans les cartes */
+.rtl .feature-icon,
+.rtl .filiere-icon {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Tableaux */
+.rtl table {
+    direction: rtl;
+}
+
+.rtl th,
+.rtl td {
+    text-align: right;
+}
+
+.rtl .action-buttons {
+    flex-direction: row-reverse;
+}
+
+/* Pagination */
+.rtl .pagination {
+    flex-direction: row-reverse;
+}
+
+/* Messages et alertes */
+.rtl .alert {
+    text-align: right;
+}
+
+.rtl .alert i {
+    margin-left: var(--spacing-sm);
+    margin-right: 0;
+}
+
+/* Breadcrumbs */
+.rtl .breadcrumb {
+    flex-direction: row-reverse;
+}
+
+.rtl .breadcrumb-item::after {
+    content: "←";
+    margin-left: var(--spacing-sm);
+    margin-right: 0;
+}
+
+.rtl .breadcrumb-item:last-child::after {
+    display: none;
+}
+
+/* Filtres */
+.rtl .filters-grid {
+    direction: rtl;
+}
+
+.rtl .filter-actions {
+    flex-direction: row-reverse;
+}
+
+/* Dashboard */
+.rtl .dashboard-sections {
+    direction: rtl;
+}
+
+.rtl .section-header {
+    text-align: right;
+}
+
+.rtl .section-header h2 {
+    flex-direction: row-reverse;
+}
+
+.rtl .section-header i {
+    margin-left: var(--spacing-sm);
+    margin-right: 0;
+}
+
+/* Stats cards */
+.rtl .stat-card {
+    text-align: right;
+}
+
+.rtl .stat-icon {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+/* Resource cards */
+.rtl .resource-card {
+    text-align: right;
+}
+
+.rtl .resource-meta {
+    flex-direction: row-reverse;
+}
+
+.rtl .resource-actions {
+    flex-direction: row-reverse;
+}
+
+/* Admin pages */
+.rtl .admin-header {
+    text-align: right;
+}
+
+.rtl .admin-content {
+    direction: rtl;
+}
+
+.rtl .form-grid {
+    direction: rtl;
+}
+
+/* Modal */
+.rtl .modal-content {
+    text-align: right;
+}
+
+.rtl .modal-header {
+    flex-direction: row-reverse;
+}
+
+.rtl .modal-close {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+/* Footer */
+.rtl .footer-content {
+    direction: rtl;
+}
+
+.rtl .footer-section {
+    text-align: right;
+}
+
+.rtl .social-links {
+    flex-direction: row-reverse;
+}
+
+/* Hamburger menu */
+.rtl .hamburger {
+    order: -1;
+}
+
+/* Search box */
+.rtl .search-box {
+    flex-direction: row-reverse;
+}
+
+.rtl .search-btn {
+    margin-left: 0;
+    margin-right: var(--spacing-sm);
+}
+
+/* Tags */
+.rtl .tag {
+    margin-left: 4px;
+    margin-right: 0;
+}
+
+/* Responsive RTL */
+@media (max-width: 767px) {
+    .rtl .hero-container {
+        text-align: center;
+    }
+    
+    .rtl .nav-menu {
+        text-align: right;
+    }
+    
+    .rtl .nav-menu li {
+        text-align: right;
+    }
+}
+
+/* Animations RTL */
+.rtl .fade-in-left {
+    animation: fadeInRight 0.8s ease-out;
+}
+
+.rtl .fade-in-right {
+    animation: fadeInLeft 0.8s ease-out;
+}
+
+/* Scrollbar RTL */
+.rtl ::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-sm);
+}
+
+/* Focus RTL */
+.rtl .btn:focus-visible,
+.rtl .nav-link:focus-visible,
+.rtl .form-input:focus-visible,
+.rtl .form-select:focus-visible {
+    outline-offset: 2px;
+}
+
+/* Print RTL */
+@media print {
+    .rtl .header,
+    .rtl .footer,
+    .rtl .hero-buttons,
+    .rtl .contact-form {
+        display: none;
+    }
+    
+    .rtl .hero-container {
+        text-align: right;
+    }
+}

@@ -1,18 +1,26 @@
 <?php
 require_once 'includes/config.php';
 require_once 'includes/functions.php';
+require_once 'includes/language.php';
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html <?php echo get_dir_attribute(); ?> lang="<?php echo LanguageManager::getInstance()->getCurrentLanguage(); ?>" class="<?php echo get_rtl_class(); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BiblioTech - Bibliothèque Numérique</title>
-    <meta name="description" content="Plateforme de gestion de bibliothèque numérique pour ressources pédagogiques">
+    <title><?php echo __('site.name'); ?> - <?php echo __('site.tagline'); ?></title>
+    <meta name="description" content="<?php echo __('site.description'); ?>">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: <?php echo is_rtl() ? "'Noto Sans Arabic', 'Inter', sans-serif" : "'Inter', sans-serif"; ?>;
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
@@ -21,20 +29,21 @@ require_once 'includes/functions.php';
             <div class="nav-container">
                 <div class="nav-brand">
                     <i class="fas fa-book-open"></i>
-                    <span>BiblioTech</span>
+                    <span><?php echo __('site.name'); ?></span>
                 </div>
                 <ul class="nav-menu">
-                    <li><a href="#accueil" class="nav-link">Accueil</a></li>
-                    <li><a href="./resources.php" class="nav-link">Ressources</a></li>
-                    <li><a href="./resources.php" class="nav-link">Filières</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#accueil" class="nav-link"><?php echo __('navigation.home'); ?></a></li>
+                    <li><a href="./resources.php" class="nav-link"><?php echo __('navigation.resources'); ?></a></li>
+                    <li><a href="./resources.php" class="nav-link"><?php echo __('navigation.filieres'); ?></a></li>
+                    <li><a href="#contact" class="nav-link"><?php echo __('navigation.contact'); ?></a></li>
                     <?php if (isset($_SESSION['user_id'])): ?>
-                        <li><a href="user/dashboard.php" class="nav-link">Mon Espace</a></li>
-                        <li><a href="auth/logout.php" class="nav-link">Déconnexion</a></li>
+                        <li><a href="user/dashboard.php" class="nav-link"><?php echo __('navigation.dashboard'); ?></a></li>
+                        <li><a href="auth/logout.php" class="nav-link"><?php echo __('navigation.logout'); ?></a></li>
                     <?php else: ?>
-                        <li><a href="auth/login.php" class="nav-link btn-login">Connexion</a></li>
+                        <li><a href="auth/login.php" class="nav-link btn-login"><?php echo __('navigation.login'); ?></a></li>
                     <?php endif; ?>
                 </ul>
+                <?php include 'includes/language_switcher.php'; ?>
                 <div class="hamburger">
                     <span></span>
                     <span></span>
@@ -49,15 +58,14 @@ require_once 'includes/functions.php';
         <div class="hero-container">
             <div class="hero-content">
                 <h1 class="hero-title">
-                    Découvrez la <span class="highlight">Bibliothèque Numérique</span> de demain
+                    <?php echo __('home.hero_title'); ?>
                 </h1>
                 <p class="hero-description">
-                    Accédez facilement aux ressources pédagogiques de qualité pour vos formations en Fibre optique, 
-                    Développement Web et Design. Une plateforme moderne et intuitive.
+                    <?php echo __('home.hero_description'); ?>
                 </p>
                 <div class="hero-buttons">
-                    <a href="./resources.php" class="btn btn-primary">Explorer les ressources</a>
-                    <a href="auth/register.php" class="btn btn-secondary">Créer un compte</a>
+                    <a href="./resources.php" class="btn btn-primary"><?php echo __('home.explore_resources'); ?></a>
+                    <a href="auth/register.php" class="btn btn-secondary"><?php echo __('home.create_account'); ?></a>
                 </div>
             </div>
             <div class="hero-image">
@@ -73,28 +81,28 @@ require_once 'includes/functions.php';
     <!-- Features Section -->
     <section class="features">
         <div class="container">
-            <h2 class="section-title">Pourquoi choisir BiblioTech ?</h2>
+            <h2 class="section-title"><?php echo __('home.why_choose'); ?></h2>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-search"></i>
                     </div>
-                    <h3>Recherche avancée</h3>
-                    <p>Trouvez rapidement les ressources dont vous avez besoin grâce à notre moteur de recherche intelligent.</p>
+                    <h3><?php echo __('home.advanced_search'); ?></h3>
+                    <p><?php echo __('home.advanced_search_desc'); ?></p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-mobile-alt"></i>
                     </div>
-                    <h3>100% Responsive</h3>
-                    <p>Accédez à vos ressources depuis n'importe quel appareil : ordinateur, tablette ou smartphone.</p>
+                    <h3><?php echo __('home.responsive'); ?></h3>
+                    <p><?php echo __('home.responsive_desc'); ?></p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-users"></i>
                     </div>
-                    <h3>Collaboratif</h3>
-                    <p>Partagez et découvrez des ressources avec vos collègues et apprenants.</p>
+                    <h3><?php echo __('home.collaborative'); ?></h3>
+                    <p><?php echo __('home.collaborative_desc'); ?></p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">

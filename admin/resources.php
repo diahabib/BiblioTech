@@ -14,10 +14,96 @@ $error = '';
 
 // Traitement des actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['delete_resource'])) {
+    if (isset($_POST['add_resource'])) {
+        // Ajouter une nouvelle ressource
+        $title = clean_input($_POST['title']);
+        $description = clean_input($_POST['description']);
+        $filiere = clean_input($_POST['filiere']);
+        $type = clean_input($_POST['type']);
+        $is_public = isset($_POST['is_public']) ? 1 : 0;
+        $tags = clean_input($_POST['tags']);
+        
+        // Validation des champs obligatoires
+        if (empty($title) || empty($filiere) || empty($type)) {
+            $error = 'Le titre, la filière et le type sont obligatoires';
+        } else {
+            try {
+                // Gestion de l'upload de fichier
+                $file_path = '';
+                $file_size = 0;
+                
+                if (isset($_FILES['file']) && $_FILES['file']['error'] === UPLOAD_ERR_OK) {
+                    $upload_dir = '../uploads/';
+                    if (!is_dir($upload_dir)) {
+                        mkdir($upload_dir, 0755, true);
+                    }
+                    
+                    $file_info = pathinfo($_FILES['file']['name']);
+                    $extension = strtolower($file_info['extension']);
+                    $allowed_types = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'mp4', 'avi', 'mov', 'txt'];
+                    
+                    if (!in_array($extension, $allowed_types)) {
+                        $error = 'Type de fichier non autorisé. Types acceptés: ' . implode(', ', $allowed_types);
+                    } else {
+                        $file_name = generate_unique_filename($_FILES['file']['name'], $extension);
+                        $file_path = $upload_dir . $file_name;
+                        $file_size = $_FILES['file']['size'];
+                        
+                        if (!move_uploaded_file($_FILES['file']['tmp_name'], $file_path)) {
+                            $error = 'Erreur lors de l\'upload du fichier';
+                        }
+                    }
+                } elseif ($type === 'link') {
+                    $file_path = clean_input($_POST['link_url']);
+                    if (empty($file_path)) {
+                        $error = 'L\'URL est obligatoire pour les liens';
+                    }
+                } else {
+                    $error = 'Un fichier est obligatoire pour ce type de ressource';
+                }
+                
+                if (empty($error)) {
+                    // Convertir les tags en JSON
+                    $tags_array = [];
+                    if (!empty($tags)) {
+                        $tags_array = array_map('trim', explode(',', $tags));
+                        $tags_array = array_filter($tags_array); // Supprimer les éléments vides
+                        $tags_array = array_unique($tags_array); // Supprimer les doublons
+                    }
+                    $tags_json = json_encode($tags_array, JSON_UNESCAPED_UNICODE);
+                    
+                    // Insérer la ressource en base
+                    $stmt = $pdo->prepare("
+                        INSERT INTO resources (title, description, filiere, type, file_path, file_size, is_public, tags, author_id, created_at) 
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
+                    ");
+                    
+                    if ($stmt->execute([$title, $description, $filiere, $type, $file_path, $file_size, $is_public, $tags_json, $user_id])) {
+                        $success = "Ressource ajoutée avec succès";
+                        
+                        // Logger l'action
+                        log_user_action($user_id, 'add_resource', "Nouvelle ressource: $title");
+                    } else {
+                        $error = "Erreur lors de l'ajout de la ressource";
+                    }
+                }
+            } catch (PDOException $e) {
+                $error = "Erreur lors de l'ajout: " . $e->getMessage();
+            }
+        }
+    } elseif (isset($_POST['delete_resource'])) {
         // Supprimer une ressource
         $resource_id = intval($_POST['resource_id']);
         try {
+            // Récupérer le chemin du fichier pour le supprimer
+            $stmt = $pdo->prepare("SELECT file_path FROM resources WHERE id = ?");
+            $stmt->execute([$resource_id]);
+            $resource = $stmt->fetch();
+            
+            if ($resource && !empty($resource['file_path']) && file_exists($resource['file_path'])) {
+                unlink($resource['file_path']);
+            }
+            
             $stmt = $pdo->prepare("DELETE FROM resources WHERE id = ?");
             if ($stmt->execute([$resource_id])) {
                 $success = "Ressource supprimée avec succès";
@@ -76,6 +162,14 @@ $count_sql = "SELECT COUNT(*) FROM resources r $where_sql";
 $stmt = $pdo->prepare($count_sql);
 $stmt->execute($params);
 $total_resources = $stmt->fetchColumn();
+
+// Récupérer les filières pour le formulaire
+try {
+    $filieres_stmt = $pdo->query("SELECT * FROM filieres WHERE is_active = 1 ORDER BY name");
+    $filieres = $filieres_stmt->fetchAll();
+} catch (PDOException $e) {
+    $filieres = [];
+}
 
 // Récupérer les ressources
 $resources_sql = "
@@ -354,6 +448,82 @@ $pagination = paginate($total_resources, $items_per_page, $page);
             gap: var(--spacing-md);
             align-items: end;
         }
+        
+        .add-resource-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .add-resource-card h2 {
+            color: var(--gray-100);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .add-resource-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            cursor: pointer;
+            color: var(--gray-300);
+        }
+        
+        .checkbox-label input[type="checkbox"] {
+            display: none;
+        }
+        
+        .checkmark {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            position: relative;
+            transition: all var(--transition-fast);
+        }
+        
+        .checkbox-label input[type="checkbox"]:checked + .checkmark {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--gray-100);
+            color: var(--gray-500);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            margin-right: 4px;
+            margin-bottom: 2px;
+        }
     </style>
 </head>
 <body>
@@ -404,6 +574,92 @@ $pagination = paginate($total_resources, $items_per_page, $page);
                 </div>
             <?php endif; ?>
 
+            <!-- Formulaire d'ajout de ressource -->
+            <div class="add-resource-card">
+                <h2>
+                    <i class="fas fa-plus"></i>
+                    Ajouter une ressource
+                </h2>
+                
+                <form method="POST" enctype="multipart/form-data" class="add-resource-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Titre *</label>
+                            <input type="text" name="title" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Filière *</label>
+                            <select name="filiere" class="form-select" required>
+                                <option value="">Sélectionner une filière</option>
+                                <?php foreach ($filieres as $filiere): ?>
+                                    <option value="<?php echo htmlspecialchars($filiere['slug']); ?>">
+                                        <?php echo htmlspecialchars($filiere['name']); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Type *</label>
+                            <select name="type" class="form-select" required onchange="toggleFileInput(this.value)">
+                                <option value="">Sélectionner un type</option>
+                                <option value="pdf">PDF</option>
+                                <option value="doc">DOC</option>
+                                <option value="docx">DOCX</option>
+                                <option value="ppt">PPT</option>
+                                <option value="pptx">PPTX</option>
+                                <option value="mp4">MP4</option>
+                                <option value="avi">AVI</option>
+                                <option value="mov">MOV</option>
+                                <option value="txt">TXT</option>
+                                <option value="link">Lien externe</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Visibilité</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="is_public" checked>
+                                    <span class="checkmark"></span>
+                                    Ressource publique
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" class="form-input" rows="3" placeholder="Description de la ressource..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tags</label>
+                        <input type="text" name="tags" class="form-input" placeholder="tag1, tag2, tag3...">
+                        <small>Séparez les tags par des virgules</small>
+                    </div>
+                    
+                    <div class="form-group" id="file-group">
+                        <label>Fichier *</label>
+                        <input type="file" name="file" class="form-input" id="file-input" accept=".pdf,.doc,.docx,.ppt,.pptx,.mp4,.avi,.mov,.txt">
+                        <small>Types acceptés: PDF, DOC, DOCX, PPT, PPTX, MP4, AVI, MOV, TXT (Max: 50MB)</small>
+                    </div>
+                    
+                    <div class="form-group" id="link-group" style="display: none;">
+                        <label>URL *</label>
+                        <input type="url" name="link_url" class="form-input" placeholder="https://exemple.com">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" name="add_resource" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Ajouter la ressource
+                        </button>
+                    </div>
+                </form>
+            </div>
+
             <!-- Filtres -->
             <div class="filters-card">
                 <form method="GET" class="filters-grid">
@@ -417,9 +673,12 @@ $pagination = paginate($total_resources, $items_per_page, $page);
                         <label>Filière</label>
                         <select name="filiere" class="form-select">
                             <option value="">Toutes les filières</option>
-                            <option value="fibre" <?php echo $filiere_filter === 'fibre' ? 'selected' : ''; ?>>Fibre Optique</option>
-                            <option value="web" <?php echo $filiere_filter === 'web' ? 'selected' : ''; ?>>Développement Web</option>
-                            <option value="design" <?php echo $filiere_filter === 'design' ? 'selected' : ''; ?>>Design</option>
+                            <?php foreach ($filieres as $filiere): ?>
+                                <option value="<?php echo htmlspecialchars($filiere['slug']); ?>" 
+                                        <?php echo $filiere_filter === $filiere['slug'] ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($filiere['name']); ?>
+                                </option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
                     
@@ -457,6 +716,7 @@ $pagination = paginate($total_resources, $items_per_page, $page);
                                 <th>Titre</th>
                                 <th>Filière</th>
                                 <th>Type</th>
+                                <th>Tags</th>
                                 <th>Auteur</th>
                                 <th>Date</th>
                                 <th>Statut</th>
@@ -466,7 +726,7 @@ $pagination = paginate($total_resources, $items_per_page, $page);
                         <tbody>
                             <?php if (empty($resources)): ?>
                                 <tr>
-                                    <td colspan="7" class="empty-state">
+                                    <td colspan="8" class="empty-state">
                                         <i class="fas fa-inbox"></i>
                                         <h3>Aucune ressource trouvée</h3>
                                         <p>Commencez par ajouter une ressource</p>
@@ -484,6 +744,18 @@ $pagination = paginate($total_resources, $items_per_page, $page);
                                         <td><?php echo htmlspecialchars($resource['filiere_name']); ?></td>
                                         <td>
                                             <span class="badge"><?php echo strtoupper($resource['type']); ?></span>
+                                        </td>
+                                        <td>
+                                            <?php 
+                                            $tags = json_decode($resource['tags'], true);
+                                            if ($tags && is_array($tags)) {
+                                                foreach ($tags as $tag) {
+                                                    echo '<span class="tag">' . htmlspecialchars($tag) . '</span> ';
+                                                }
+                                            } else {
+                                                echo '<span class="text-muted">Aucun tag</span>';
+                                            }
+                                            ?>
                                         </td>
                                         <td><?php echo htmlspecialchars($resource['author_name']); ?></td>
                                         <td><?php echo format_date_fr($resource['created_at']); ?></td>
@@ -551,5 +823,60 @@ $pagination = paginate($total_resources, $items_per_page, $page);
     </div>
 
     <script src="../assets/js/main.js"></script>
+    <script>
+        // Fonction pour basculer entre fichier et URL
+        function toggleFileInput(type) {
+            const fileGroup = document.getElementById('file-group');
+            const linkGroup = document.getElementById('link-group');
+            const fileInput = document.getElementById('file-input');
+            
+            if (type === 'link') {
+                fileGroup.style.display = 'none';
+                linkGroup.style.display = 'block';
+                fileInput.required = false;
+            } else {
+                fileGroup.style.display = 'block';
+                linkGroup.style.display = 'none';
+                fileInput.required = true;
+            }
+        }
+        
+        // Validation du formulaire
+        document.querySelector('.add-resource-form').addEventListener('submit', function(e) {
+            const type = document.querySelector('select[name="type"]').value;
+            const fileInput = document.getElementById('file-input');
+            const linkInput = document.querySelector('input[name="link_url"]');
+            
+            if (type === 'link') {
+                if (!linkInput.value) {
+                    e.preventDefault();
+                    alert('Veuillez saisir une URL pour les liens externes');
+                    return;
+                }
+            } else {
+                if (!fileInput.files[0]) {
+                    e.preventDefault();
+                    alert('Veuillez sélectionner un fichier');
+                    return;
+                }
+                
+                // Vérifier la taille du fichier (50MB max)
+                if (fileInput.files[0].size > 50 * 1024 * 1024) {
+                    e.preventDefault();
+                    alert('Le fichier ne doit pas dépasser 50MB');
+                    return;
+                }
+            }
+        });
+        
+        // Afficher la taille du fichier sélectionné
+        document.getElementById('file-input').addEventListener('change', function(e) {
+            if (e.target.files[0]) {
+                const size = (e.target.files[0].size / (1024 * 1024)).toFixed(2);
+                const small = e.target.nextElementSibling;
+                small.textContent = `Types acceptés: PDF, DOC, DOCX, PPT, PPTX, MP4, AVI, MOV, TXT (Taille: ${size}MB)`;
+            }
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+# Sécurité pour le dossier uploads
+<Files "*">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# Autoriser seulement les types de fichiers spécifiques
+<FilesMatch "\.(pdf|doc|docx|ppt|pptx|mp4|avi|mov|txt)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Empêcher l'exécution de scripts
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
